@@ -1,0 +1,165 @@
+<app-hero
+    titulo="Consulta y"
+    titulo2="Diagnóstico Clínico"
+    descripcion="Nuestros consultorios están equipados con tecnología de vanguardia para detectar y tratar cualquier patología con precisión y cariño."
+    imagen="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?q=80&w=2070&auto=format&fit=crop"
+    imagen1="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?q=80&w=2070&auto=format&fit=crop"
+    imagen2="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?q=80&w=1887&auto=format&fit=crop"
+    imagen3="https://images.unsplash.com/photo-1596272875729-ed2ff7d6d9c5?q=80&w=2070&auto=format&fit=crop"
+    item1="15min"
+    parrafo1="Tiempo promedio"
+    item2="100%"
+    parrafo2="Atención personalizada"
+    item3="Historial"
+    parrafo3="Digitalizado al instante"
+    precio1="$30"
+    boton1="Consulta General"
+    precio2="$50"
+    boton2="Especialidad"
+    precio3="Gratis"
+    boton3="Triaje Telefónico"
+></app-hero>
+
+<main class="w-full min-h-screen bg-gradient-to-r from-teal-400 to-yellow-200 pb-20 font-sans">
+
+    <div class="container px-6 py-12 mx-auto">
+        <h2 class="text-4xl font-black text-teal-900 mb-10 text-center uppercase tracking-tight">Panel de Gestión Médica</h2>
+
+        <div class="max-w-2xl mx-auto mb-10 p-5 bg-white/40 backdrop-blur-xl border border-white/50 text-teal-950 rounded-3xl shadow-xl flex items-center gap-4 animate-pulse">
+            <span class="text-2xl">🔔</span>
+            <p class="font-bold text-lg">{{mensajeActivo}}</p>
+        </div>
+
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 mb-20">
+            
+            <div class="lg:col-span-5 bg-white/30 backdrop-blur-md rounded-3xl border border-white/50 shadow-lg p-8">
+                <h3 class="text-2xl font-black text-teal-950 mb-6 border-b border-teal-900/20 pb-4">Pacientes en Espera</h3>
+                
+                <div class="space-y-4">
+                    @for (mascota of mascotas; track mascota.id) {
+                    <div (click)="verDetalle(mascota)"
+                        class="flex justify-between items-center p-4 bg-white/40 hover:bg-white/60 border border-white/40 rounded-2xl cursor-pointer transition-all duration-300 group shadow-sm">
+                        <div class="flex items-center gap-3">
+                            <span class="text-xl">🐾</span>
+                            <span class="text-teal-950 font-black group-hover:scale-105 transition-transform">{{mascota.nombre}}</span>
+                        </div>
+                        <span class="text-xs bg-teal-900 text-white px-3 py-1.5 rounded-xl uppercase font-black tracking-tighter">Ver Ficha</span>
+                    </div>   
+                    }
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col h-full">
+                @if (mascotaSeleccionada) {
+                    <div class="bg-white/20 backdrop-blur-lg rounded-3xl border border-white/50 shadow-2xl overflow-hidden p-2">
+                        <app-detalle-mascota
+                            [mascota]="mascotaSeleccionada"
+                            (notificarAccion)="procesarAviso($event)">
+                        </app-detalle-mascota>
+                    </div>
+                } @else {
+                    <div class="h-full min-h-[400px] border-4 border-dashed border-white/40 rounded-3xl flex flex-col items-center justify-center p-12 text-teal-900 bg-white/10 backdrop-blur-sm">
+                        <span class="text-6xl mb-4 opacity-40">🔎</span>
+                        <p class="text-center font-black italic text-xl opacity-60">Selecciona un paciente para iniciar la consulta</p>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <section class="py-16">
+            <h1 class="text-3xl font-black text-teal-900 capitalize lg:text-4xl mb-4">Tecnología de <br> Diagnóstico Avanzado</h1>
+            <div class="mb-10">
+                <span class="inline-block w-40 h-1 bg-teal-900 rounded-full"></span>
+                <span class="inline-block w-3 h-1 ml-1 bg-teal-900 rounded-full"></span>
+                <span class="inline-block w-1 h-1 ml-1 bg-teal-900 rounded-full"></span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-3 p-6 bg-white/30 backdrop-blur-md rounded-2xl border border-white/40 shadow-lg">
+                        <span class="inline-block p-3 text-white bg-teal-900 rounded-xl">🔬</span>
+                        <h1 class="text-xl font-bold text-teal-950 capitalize">Laboratorio 24/7</h1>
+                        <p class="text-black font-medium text-sm">Hemogramas y bioquímicas con resultados en menos de 15 minutos.</p>
+                    </div>
+
+                    <div class="space-y-3 p-6 bg-white/30 backdrop-blur-md rounded-2xl border border-white/40 shadow-lg">
+                        <span class="inline-block p-3 text-white bg-teal-900 rounded-xl">📸</span>
+                        <h1 class="text-xl font-bold text-teal-950 capitalize">Rayos X Digital</h1>
+                        <p class="text-black font-medium text-sm">Imágenes de alta resolución enviadas directamente al historial de tu mascota.</p>
+                    </div>
+
+                    <div class="space-y-3 p-6 bg-white/30 backdrop-blur-md rounded-2xl border border-white/40 shadow-lg">
+                        <span class="inline-block p-3 text-white bg-teal-900 rounded-xl">🦷</span>
+                        <h1 class="text-xl font-bold text-teal-950 capitalize">Odontología</h1>
+                        <p class="text-black font-medium text-sm">Limpieza por ultrasonido y extracciones seguras con monitoreo.</p>
+                    </div>
+
+                    <div class="space-y-3 p-6 bg-white/30 backdrop-blur-md rounded-2xl border border-white/40 shadow-lg">
+                        <span class="inline-block p-3 text-white bg-teal-900 rounded-xl">✨</span>
+                        <h1 class="text-xl font-bold text-teal-950 capitalize">Especialidades</h1>
+                        <p class="text-black font-medium text-sm">Cardiología, dermatología y neurología con expertos certificados.</p>
+                    </div>
+                </div>
+                <div class="hidden lg:flex lg:justify-center lg:items-center">
+                    <img class="w-[30rem] h-[30rem] object-cover rounded-full border-8 border-white/30 shadow-2xl" 
+                    src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?q=80&w=2070&auto=format&fit=crop" alt="Laboratorio Veterinario">
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16">
+            <h1 class="text-3xl font-black text-center text-teal-900 capitalize lg:text-4xl mb-4">Sectores Especializados</h1>
+            <p class="mt-4 text-center text-black font-medium max-w-2xl mx-auto mb-12">
+                Nuestras instalaciones están diseñadas para ofrecer un ambiente seguro y estéril para cada procedimiento médico.
+            </p>
+
+            <div class="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3">
+                <div class="group">
+                    <img class="object-cover w-full rounded-3xl h-96 shadow-xl border-4 border-white/20 group-hover:scale-105 transition-transform duration-500"
+                        src="https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=2070&auto=format&fit=crop" alt="Quirófano Veterinario">
+                    <h2 class="mt-4 text-2xl font-black text-teal-950 capitalize">Quirófano Central</h2>
+                    <p class="mt-2 text-lg font-bold text-teal-700 uppercase tracking-widest">Área Estéril</p>
+                </div>
+
+                <div class="group">
+                    <img class="object-cover w-full rounded-3xl h-96 shadow-xl border-4 border-white/20 group-hover:scale-105 transition-transform duration-500"
+                        src="https://images.unsplash.com/photo-1599443015574-be5fe8a05783?q=80&w=2070&auto=format&fit=crop" alt="Consulta Felina">
+                    <h2 class="mt-4 text-2xl font-black text-teal-950 capitalize">Consultorios Felinos</h2>
+                    <p class="mt-2 text-lg font-bold text-teal-700 uppercase tracking-widest">Zona Cat-Friendly</p>
+                </div>
+
+                <div class="group">
+                    <img class="object-cover w-full rounded-3xl h-96 shadow-xl border-4 border-white/20 group-hover:scale-105 transition-transform duration-500"
+                        src="https://images.unsplash.com/photo-1582213726892-2588df24663d?q=80&w=2070&auto=format&fit=crop" alt="Unidad de Cuidados">
+                    <h2 class="mt-4 text-2xl font-black text-teal-950 capitalize">Unidad de Cuidados</h2>
+                    <p class="mt-2 text-lg font-bold text-teal-700 uppercase tracking-widest">Monitoreo 24h</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="lg:py-12 lg:flex lg:justify-center">
+            <div class="overflow-hidden bg-white/30 backdrop-blur-xl lg:mx-8 lg:flex lg:max-w-6xl lg:w-full shadow-2xl rounded-3xl border border-white/50">
+                <div class="lg:w-1/2">
+                    <div class="h-64 bg-cover lg:h-full" style="background-image:url('https://images.unsplash.com/photo-1606425271394-c3ca9aa1fc06?q=80&w=2070&auto=format&fit=crop')"></div>
+                </div>
+
+                <div class="max-w-xl px-8 py-12 lg:max-w-5xl lg:w-1/2">
+                    <h2 class="text-3xl font-black text-teal-950 md:text-4xl">
+                        Protege su <span class="text-teal-700 italic">Bienestar</span>
+                    </h2>
+
+                    <p class="mt-4 text-black font-medium leading-relaxed">
+                        ¿Tienes una mascota que requiere atención especializada? En Polvets te ayudamos a crear un plan de salud a medida, desde revisiones de rutina hasta cirugías complejas. ¡Agenda hoy mismo!
+                    </p>
+
+                    <div class="inline-flex w-full mt-8 sm:w-auto">
+                        <a href="#" class="inline-flex items-center justify-center w-full px-8 py-4 text-sm font-black text-white duration-300 bg-teal-900 rounded-2xl hover:bg-black shadow-lg hover:scale-105 transition-all uppercase tracking-widest">
+                            Agendar Cita
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</main>

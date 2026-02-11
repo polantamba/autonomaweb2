@@ -1,0 +1,21 @@
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-footer',
+  imports: [],
+  templateUrl: './footer.html',
+  styleUrl: './footer.css',
+})
+export class Footer {
+  anio: number = new Date().getFullYear();
+
+  enlaces= [
+    {texto: 'Home', url: '#'},
+    {texto: 'Acerca', url: '#'},
+    {texto: 'Mascotas', url: '#'},
+    {texto: 'Contacto', url: '#'},
+    {texto: 'Registro', url: '#'},
+
+  ]
+
+}
